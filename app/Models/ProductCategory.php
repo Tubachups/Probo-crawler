@@ -6,5 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProductCategory extends Model
 {
-    //
+    protected $fillable = [
+        'url',
+        'name',
+        'products',
+    ];
+
+    protected $casts = [
+        'products' => 'array',
+    ];
 }

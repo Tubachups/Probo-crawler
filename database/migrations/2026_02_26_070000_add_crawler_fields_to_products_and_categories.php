@@ -1,0 +1,51 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->string('url', 512)->unique()->after('id');
+            $table->string('name')->nullable()->after('url');
+            $table->longText('description')->nullable()->after('name');
+            $table->string('delivery')->nullable()->after('description');
+            $table->json('breadcrumb')->nullable()->after('delivery');
+            $table->longText('raw_html')->nullable()->after('breadcrumb');
+        });
+
+        Schema::table('product_categories', function (Blueprint $table) {
+            $table->string('url', 512)->unique()->after('id');
+            $table->string('name')->nullable()->after('url');
+            $table->json('products')->nullable()->after('name');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropUnique(['url']);
+            $table->dropColumn([
+                'url',
+                'name',
+                'description',
+                'delivery',
+                'breadcrumb',
+                'raw_html',
+            ]);
+        });
+
+        Schema::table('product_categories', function (Blueprint $table) {
+            $table->dropUnique(['url']);
+            $table->dropColumn([
+                'url',
+                'name',
+                'products',
+            ]);
+        });
+    }
+};
+
